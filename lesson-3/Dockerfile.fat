@@ -1,0 +1,20 @@
+FROM python:3.9
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    curl \
+    git \
+    build-essential \
+    python3-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+    torch \
+    torchvision \
+    pillow
+
+COPY model.pt /app/model.pt
+COPY inference.py /app/inference.py
+
+ENTRYPOINT ["python", "inference.py"]

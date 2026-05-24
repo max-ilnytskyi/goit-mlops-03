@@ -1,0 +1,55 @@
+Image Comparison Report
+
+1. Image sizes
+
+Fat image:
+- Image name: ml-inference-fat:latest
+- Disk usage: 2.53GB
+- Content size: 589MB
+- Layers: 19
+- Base image: python:3.9
+
+Slim image:
+- Image name: ml-inference-slim:latest
+- Disk usage: 1.04GB
+- Content size: 212MB
+- Layers: 15
+- Base image: python:3.9-slim
+
+2. Comparison
+
+The slim image is smaller than the fat image.
+
+- Disk usage reduced by about 1.49GB
+- Content size reduced by about 377MB
+- Number of layers reduced from 19 to 15
+
+3. Extra tools
+
+The fat image contains extra build and development tools:
+
+- curl
+- git
+- build-essential
+- python3-dev
+
+These tools are not required for running inference, so they increase the final image size.
+
+The slim image uses a multi-stage build and keeps only the runtime environment, Python dependencies, model.pt, and inference.py.
+
+4. Optimization ideas
+
+Further optimization options:
+
+- use CPU-only PyTorch wheels
+- remove unnecessary Python package files
+- avoid installing development tools in the runtime image
+- use a smaller model
+- convert the model to ONNX and use ONNX Runtime
+- use a minimal runtime base image
+
+5. Conclusion
+
+The slim image is better for deployment because it is smaller, has fewer layers, and contains fewer unnecessary tools.
+
+The fat image is easier to build and debug, but it is less efficient.
